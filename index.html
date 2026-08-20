@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>DTMLAK | Manufacturing Training & Rework Support</title>
-
   <style>
 * {
   box-sizing: border-box;
@@ -29,8 +28,7 @@ body {
   margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display",
-    "Segoe UI", Arial, sans-serif;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Arial, sans-serif;
 }
 
 .nav {
@@ -541,6 +539,40 @@ body {
   border-radius: 999px;
 }
 
+.workflow {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.workflow div {
+  background: white;
+  border-radius: 24px;
+  padding: 24px;
+  border: 1px solid rgba(0,0,0,0.06);
+  box-shadow: 0 14px 36px rgba(0,0,0,0.05);
+}
+
+.workflow span {
+  display: block;
+  color: var(--blue);
+  font-weight: 900;
+  margin-bottom: 22px;
+}
+
+.workflow strong {
+  display: block;
+  font-size: 22px;
+  letter-spacing: -0.035em;
+  margin-bottom: 10px;
+}
+
+.workflow p {
+  color: var(--muted);
+  line-height: 1.5;
+  margin: 0;
+}
+
 .project-credit {
   text-align: center;
   padding: 86px 48px;
@@ -566,6 +598,61 @@ body {
   color: #d0d5dd;
 }
 
+@media (max-width: 980px) {
+  .nav {
+    grid-template-columns: 1fr auto;
+  }
+
+  .nav nav {
+    display: none;
+  }
+
+  .hero,
+  .app-grid,
+  .insight-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .metrics,
+  .section-menu,
+  .workflow {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 720px) {
+  .nav,
+  .hero,
+  .project-credit {
+    padding-left: 22px;
+    padding-right: 22px;
+  }
+
+  .metrics,
+  .section-menu,
+  .workflow {
+    grid-template-columns: 1fr;
+  }
+
+  .row {
+    grid-template-columns: 1fr;
+  }
+
+  .row label {
+    border-right: none;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .card {
+    overflow-x: auto;
+  }
+
+  .clean-table {
+    min-width: 720px;
+  }
+}
+
+/* Company presentation additional styles */
 .notice-card {
   max-width: 1180px;
   margin: 26px auto 52px;
@@ -719,28 +806,6 @@ body {
 }
 
 @media (max-width: 980px) {
-  .nav {
-    grid-template-columns: 1fr auto;
-  }
-
-  .nav nav {
-    display: none;
-  }
-
-  .hero,
-  .app-grid,
-  .insight-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .metrics {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .section-menu {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
   .business-grid {
     grid-template-columns: 1fr;
   }
@@ -751,43 +816,15 @@ body {
 }
 
 @media (max-width: 720px) {
-  .nav,
-  .hero,
-  .project-credit {
-    padding-left: 22px;
-    padding-right: 22px;
-  }
-
-  .metrics,
-  .section-menu,
   .workflow-five {
     grid-template-columns: 1fr;
   }
-
-  .row {
-    grid-template-columns: 1fr;
-  }
-
-  .row label {
-    border-right: none;
-    border-bottom: 1px solid var(--line);
-  }
-
-  .card {
-    overflow-x: auto;
-  }
-
-  .clean-table {
-    min-width: 720px;
-  }
 }
+
   </style>
 </head>
-
-
 <body>
-
-<header class="nav">
+  <header class="nav">
   <div class="brand">
     <span>DTMLAK</span>
     <small>Manufacturing Support Dashboard</small>
@@ -804,14 +841,11 @@ body {
   <div class="creator">AHyeong Kim</div>
 </header>
 
-
-<main>
-
-<section class="hero">
+  <main>
+  <section class="hero">
   <div class="hero-copy">
-
     <p class="kicker">
-      Summer Intern Project
+      LG Energy Solution Michigan · Summer Internship Project
     </p>
 
     <h1>
@@ -821,7 +855,7 @@ body {
     <p class="subtitle">
       DTMLAK is a manufacturing support dashboard that organizes quality,
       rework, training, and experience indicators and connects them with
-      targeted retraining, Work Instruction, and Training Material.
+      targeted retraining, TIS, and OPL recommendations.
     </p>
 
     <div class="hero-actions">
@@ -833,21 +867,15 @@ body {
         View Business Value
       </button>
     </div>
-
   </div>
 
-
   <aside class="hero-panel">
-
     <div class="panel-header">
       <span>Operational Support Preview</span>
       <strong>Decision Support</strong>
     </div>
 
-    <div class="preview-risk" id="preview-probability">
-      87%
-    </div>
-
+    <div class="preview-risk" id="preview-probability">87%</div>
     <div class="preview-label" id="preview-label">
       High Support Priority
     </div>
@@ -857,7 +885,6 @@ body {
     </div>
 
     <div class="preview-table">
-
       <div>
         <span>Recommended Support</span>
         <strong id="preview-recommendation">
@@ -866,27 +893,24 @@ body {
       </div>
 
       <div>
-        <span>Recommended Work Instruction</span>
+        <span>Recommended TIS</span>
         <strong id="preview-tis">
           Equipment Setup Work Instruction
         </strong>
       </div>
 
       <div>
-        <span>Recommended Training Material</span>
+        <span>Recommended OPL</span>
         <strong id="preview-opl">
           Critical Alignment Verification
         </strong>
       </div>
-
     </div>
   </aside>
 </section>
 
-
 <section class="notice-card">
   <div class="notice-card-inner">
-
     <strong>Demonstration Scope</strong>
 
     <p>
@@ -894,13 +918,10 @@ body {
       contain confidential production or employee data. The concept would
       require validation with approved operational data before workplace use.
     </p>
-
   </div>
 </section>
 
-
-<section class="metrics">
-
+    <section class="metrics">
   <div>
     <span>Primary Purpose</span>
     <strong>Rework Support</strong>
@@ -918,14 +939,11 @@ body {
 
   <div>
     <span>Document Connection</span>
-    <strong>Work Instruction + Training Material</strong>
+    <strong>TIS + OPL</strong>
   </div>
-
 </section>
 
-
-<section class="section-menu">
-
+    <section class="section-menu">
   <button onclick="showSection('prediction')">
     Live Dashboard
   </button>
@@ -941,582 +959,350 @@ body {
   <button onclick="showSection('workflow')">
     Implementation
   </button>
-
 </section>
 
+    <section class="content">
 
-<section class="content">
-
-
-<article class="click-section active" id="prediction">
-
+      <article class="click-section active" id="prediction">
   <h2 onclick="toggleSection('prediction')">
     Live Support Dashboard
   </h2>
 
   <div class="section-body">
-
     <p class="section-text">
       Enter demonstration process and quality information. The dashboard
       identifies support priority and connects the result with a recommended
-      action, Work Instruction, and Training Material.
+      action, TIS, and OPL.
     </p>
-
-
-    <div class="app-grid">
-
-      <div class="card">
-
-        <div class="card-title">
-          <span>Operational Input</span>
-          <small>Synthetic demonstration</small>
-        </div>
-
-
-        <div class="input-table">
-
-          <div class="row">
-            <label>Operator ID</label>
-            <input id="operatorId" type="text" value="OP-103" />
-          </div>
-
-
-          <div class="row">
-            <label>Process</label>
-
-            <select id="process">
-              <option>Equipment Setup</option>
-              <option>Cell Loading</option>
-              <option>Quality Inspection</option>
-              <option>Formation</option>
-              <option>Packaging</option>
-            </select>
-          </div>
-
-
-          <div class="row">
-            <label>Operator Level</label>
-
-            <select id="level">
-              <option>New</option>
-              <option>Intermediate</option>
-              <option>Experienced</option>
-            </select>
-          </div>
-
-
-          <div class="row">
-            <label>Shift</label>
-
-            <select id="shift">
-              <option>Red Day</option>
-              <option>Red Night</option>
-              <option>Purple Day</option>
-              <option>Purple Night</option>
-            </select>
-          </div>
-
-
-          <div class="row">
-            <label>Total Units</label>
-            <input id="units" type="number" value="120" min="1" />
-          </div>
-
-
-          <div class="row">
-            <label>Defect Count</label>
-            <input id="defects" type="number" value="6" min="0" />
-          </div>
-
-
-          <div class="row">
-            <label>Rework Count</label>
-            <input id="rework" type="number" value="5" min="0" />
-          </div>
-
-
-          <div class="row">
-            <label>Training Score</label>
-            <input
-              id="training"
-              type="number"
-              value="68"
-              min="0"
-              max="100"
-            />
-          </div>
-
-
-          <div class="row">
-            <label>Experience Months</label>
-            <input
-              id="experience"
-              type="number"
-              value="6"
-              min="1"
-            />
-          </div>
-
-        </div>
-
-
-        <button
-          id="predict-button"
-          class="predict-button"
-          onclick="predictRisk()"
-        >
-          Generate Support Recommendation
-        </button>
-
-      </div>
-
-
-      <div class="card result-card">
-
-        <div class="card-title">
-          <span>Support Recommendation</span>
-          <small id="operator-output">OP-103</small>
-        </div>
-
-
-        <div class="risk-status" id="risk-label">
-          High Support Priority
-        </div>
-
-
-        <div class="risk-number" id="probability">
-          87%
-        </div>
-
-
-        <div class="progress">
-          <div id="bar-fill"></div>
-        </div>
-
-
-        <div class="recommend-box">
-          <span>Recommended Action</span>
-
-          <strong id="recommendation">
-            Equipment Setup Refresher
-          </strong>
-        </div>
-
-
-        <table class="result-table">
-
-          <tr>
-            <th>Defect Rate</th>
-            <td id="defect-rate">5.0%</td>
-          </tr>
-
-          <tr>
-            <th>Rework Rate</th>
-            <td id="rework-rate">4.2%</td>
-          </tr>
-
-          <tr>
-            <th>Key Indicator</th>
-            <td id="primary-driver">Rework Rate</td>
-          </tr>
-
-        </table>
-
-
-        <div class="support-package">
-
-          <div class="support-item">
-
-            <span>
-              Recommended Work Instruction
-            </span>
-
-            <strong id="recommended-tis">
-              Equipment Setup Standard Work Instruction
-            </strong>
-
-          </div>
-
-
-          <div class="support-item">
-
-            <span>
-              Recommended Training Material
-            </span>
-
-            <strong id="recommended-opl">
-              Critical Alignment Verification
-            </strong>
-
-          </div>
-
-        </div>
-
-
-        <div class="support-reason">
-
-          <strong>
-            Why this package was recommended
-          </strong>
-
-          <div id="recommendation-reason">
-            Elevated rework indicators were identified for the selected process.
-          </div>
-
-        </div>
-
-      </div>
-
+          <div class="app-grid">
+            <div class="card">
+              <div class="card-title">
+                <span>Operational Input</span>
+                <small>Synthetic demonstration</small>
+            </div>
+
+              <div class="input-table">
+                <div class="row"><label>Operator ID</label><input id="operatorId" type="text" value="OP-103" /></div>
+                <div class="row"><label>Process</label><select id="process"><option>Equipment Setup</option><option>Cell Loading</option><option>Quality Inspection</option><option>Formation</option><option>Packaging</option></select></div>
+                <div class="row"><label>Operator Level</label><select id="level"><option>New</option><option>Intermediate</option><option>Experienced</option></select></div>
+                <div class="row"><label>Shift</label><select id="shift"><option>Gold Day</option><option>Gold Night</option><option>Blue Day</option><option>Blue Night</option></select></div>
+                <div class="row"><label>Total Units</label><input id="units" type="number" value="120" min="1" /></div>
+                <div class="row"><label>Defect Count</label><input id="defects" type="number" value="6" min="0" /></div>
+                <div class="row"><label>Rework Count</label><input id="rework" type="number" value="5" min="0" /></div>
+                <div class="row"><label>Training Score</label><input id="training" type="number" value="68" min="0" max="100" /></div>
+                <div class="row"><label>Experience Months</label><input id="experience" type="number" value="6" min="1" /></div>
+              </div>
+
+              <button
+                id="predict-button"
+                class="predict-button"
+                onclick="predictRisk()"
+              >
+                Generate Support Recommendation
+              </button>
+            </div>
+
+            <div class="card result-card">
+  <div class="card-title">
+    <span>Support Recommendation</span>
+    <small id="operator-output">OP-103</small>
+  </div>
+
+  <div class="risk-status" id="risk-label">
+    High Support Priority
+  </div>
+
+  <div class="risk-number" id="probability">87%</div>
+
+  <div class="progress">
+    <div id="bar-fill"></div>
+  </div>
+
+  <div class="recommend-box">
+    <span>Recommended Action</span>
+    <strong id="recommendation">
+      Equipment Setup Refresher
+    </strong>
+  </div>
+
+  <table class="result-table">
+    <tr>
+      <th>Defect Rate</th>
+      <td id="defect-rate">5.0%</td>
+    </tr>
+
+    <tr>
+      <th>Rework Rate</th>
+      <td id="rework-rate">4.2%</td>
+    </tr>
+
+    <tr>
+      <th>Key Indicator</th>
+      <td id="primary-driver">Rework Rate</td>
+    </tr>
+  </table>
+
+  <div class="support-package">
+    <div class="support-item">
+      <span>Recommended TIS</span>
+      <strong id="recommended-tis">
+        Equipment Setup Standard Work Instruction
+      </strong>
+    </div>
+
+    <div class="support-item">
+      <span>Recommended OPL</span>
+      <strong id="recommended-opl">
+        Critical Alignment Verification
+      </strong>
     </div>
   </div>
 
-</article>
+  <div class="support-reason">
+    <strong>Why this package was recommended</strong>
 
-
-<article class="click-section" id="analytics">
-
-  <h2 onclick="toggleSection('analytics')">
-    Key Operational Indicators
-  </h2>
-
-
-  <div class="section-body">
-
-    <p class="section-text">
-      The dashboard combines multiple indicators instead of relying on a
-      single quality result. These indicators help explain why additional
-      process support may be recommended.
-    </p>
-
-
-    <div class="insight-layout">
-
-
-      <div class="card">
-
-        <div class="card-title">
-          <span>Support Indicators</span>
-          <small>Demonstration priorities</small>
+    <div id="recommendation-reason">
+      Elevated rework indicators were identified for the selected process.
+    </div>
+  </div>
+</div>
+          </div>
         </div>
+      </article>
 
+      <article class="click-section" id="analytics">
+        <h2 onclick="toggleSection('analytics')">
+          Key Operational Indicators
+        </h2>
 
-        <div class="bar-row">
-          <span>Training Readiness</span>
-          <div><b style="width:92%"></b></div>
-        </div>
+        <div class="section-body">
+          <p class="section-text">
+            The dashboard combines multiple indicators instead of relying on a single quality result. These indicators help explain why additional process support may be recommended.
+          </p>
 
+          <div class="insight-layout">
+            <div class="card">
+              <div class="card-title">
+                <span>Support Indicators</span>
+                <small>Demonstration priorities</small>
+              </div>
 
-        <div class="bar-row">
-          <span>Rework Trend</span>
-          <div><b style="width:78%"></b></div>
-        </div>
+              <div class="bar-row">
+                <span>Training Readiness</span>
+                <div><b style="width:92%"></b></div>
+              </div>
 
+              <div class="bar-row">
+                <span>Rework Trend</span><div>
+                  <b style="width:78%"></b></div>
+                </div>
 
-        <div class="bar-row">
-          <span>Defect Trend</span>
-          <div><b style="width:67%"></b></div>
-        </div>
+              <div class="bar-row">
+                <span>Defect Trend</span><div>
+                  <b style="width:67%"></b></div>
+                </div>
 
+              <div class="bar-row">
+                <span>Process Experience</span><div>
+                  <b style="width:50%"></b></div>
+                </div>
 
-        <div class="bar-row">
-          <span>Process Experience</span>
-          <div><b style="width:50%"></b></div>
-        </div>
+              <div class="bar-row">
+                <span>Shift Pattern</span>
+                <div><b style="width:39%"></b></div>
+                </div>
+            </div>
 
+            <div class="card">
+              <div class="card-title">
+                <span>Operational Interpretation</span>
+                <small>How the indicators are used</small>
+              </div>
 
-        <div class="bar-row">
-          <span>Shift Pattern</span>
-          <div><b style="width:39%"></b></div>
-        </div>
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>Indicator</th>
+                    <th>Possible Support Response</th>
+                  </tr>
+                </thead>
 
-      </div>
-
-
-      <div class="card">
-
-        <div class="card-title">
-          <span>Operational Interpretation</span>
-          <small>How the indicators are used</small>
-        </div>
-
-
-        <table class="clean-table">
-
-          <thead>
-            <tr>
-              <th>Indicator</th>
-              <th>Possible Support Response</th>
-            </tr>
-          </thead>
-
-
-          <tbody>
-
-            <tr>
-              <td>Lower training readiness</td>
-              <td>
-                Recommend process refresher or coaching.
-              </td>
-            </tr>
-
+                <tbody>
+                  <tr>
+                    <td>Lower training readiness</td>
+                    <td>Recommend process refresher or coaching.</td>
+                  </tr>
 
             <tr>
               <td>Elevated rework trend</td>
-              <td>
-                Review the relevant process Work Instruction
-                and critical Training Material.
-              </td>
+              <td>Review the relevant process TIS and critical OPL.</td>
             </tr>
-
 
             <tr>
               <td>Limited process experience</td>
-              <td>
-                Provide additional supervisor or peer support.
-              </td>
+              <td>Provide additional supervisor or peer support.</td>
             </tr>
-
 
             <tr>
               <td>Model disagreement</td>
-              <td>
-                Route the result for manual review rather than
-                automatic action.
-              </td>
+              <td>Route the result for manual review rather than automatic action.</td>
             </tr>
-
           </tbody>
         </table>
-
       </div>
-
     </div>
   </div>
-
 </article>
 
-
+      
 <article class="click-section" id="benefits">
-
   <h2 onclick="toggleSection('benefits')">
     Business Value
   </h2>
 
-
   <div class="section-body">
-
     <p class="section-text">
       The proposed dashboard is intended to help teams move from scattered
       operational information to a clear and consistent support workflow.
     </p>
 
-
     <div class="business-grid">
-
-
       <div class="business-card">
         <span>01</span>
-
         <strong>Faster Identification</strong>
-
         <p>
           Highlight potential support needs before the same rework pattern
           continues across additional units.
         </p>
       </div>
 
-
       <div class="business-card">
         <span>02</span>
-
         <strong>Consistent Support</strong>
-
         <p>
           Apply the same recommendation logic across processes instead of
           relying only on individual judgment.
         </p>
       </div>
 
-
       <div class="business-card">
         <span>03</span>
-
         <strong>Faster Document Access</strong>
-
         <p>
-          Connect an identified process need directly with the relevant
-          Work Instruction and Training Material.
+          Connect an identified process need directly with the relevant TIS
+          and OPL.
         </p>
       </div>
 
-
       <div class="business-card">
         <span>04</span>
-
         <strong>Focused Retraining</strong>
-
         <p>
           Recommend process-specific refreshers instead of repeating broad
           training for every situation.
         </p>
       </div>
 
-
       <div class="business-card">
         <span>05</span>
-
         <strong>Supervisor Visibility</strong>
-
         <p>
           Present key quality, training, and experience indicators in one
           decision-ready view.
         </p>
       </div>
 
-
       <div class="business-card">
         <span>06</span>
-
         <strong>Measurable Pilot</strong>
-
         <p>
           Support a future pilot that compares rework and training outcomes
           before and after implementation.
         </p>
       </div>
-
     </div>
   </div>
-
 </article>
 
-
 <article class="click-section" id="workflow">
-
   <h2 onclick="toggleSection('workflow')">
     Proposed Implementation
   </h2>
 
-
   <div class="section-body">
-
     <p class="section-text">
       A practical implementation would begin with a limited pilot and require
       validation by process, quality, training, and data owners.
     </p>
 
-
     <div class="workflow-five">
-
-
       <div>
         <span>01</span>
-
-        <strong>
-          Collect Approved Data
-        </strong>
-
+        <strong>Collect Approved Data</strong>
         <p>
           Use approved quality, rework, training, and experience records.
         </p>
       </div>
 
-
       <div>
         <span>02</span>
-
-        <strong>
-          Review Indicators
-        </strong>
-
+        <strong>Review Indicators</strong>
         <p>
           Confirm meaningful thresholds and variables with process experts.
         </p>
       </div>
 
-
       <div>
         <span>03</span>
-
-        <strong>
-          Recommend Support
-        </strong>
-
+        <strong>Recommend Support</strong>
         <p>
           Generate a process-specific refresher or supervisor review.
         </p>
       </div>
 
-
       <div>
         <span>04</span>
-
-        <strong>
-          Connect Work Instruction / Training Material
-        </strong>
-
+        <strong>Connect TIS / OPL</strong>
         <p>
-          Link the recommendation with approved work instructions
-          and training materials.
+          Link the recommendation with approved work instructions.
         </p>
       </div>
 
-
       <div>
         <span>05</span>
-
-        <strong>
-          Measure Outcomes
-        </strong>
-
+        <strong>Measure Outcomes</strong>
         <p>
           Compare rework, retraining, and process outcomes during the pilot.
         </p>
       </div>
-
     </div>
   </div>
-
 </article>
 
-
 <article class="click-section" id="technical">
-
   <h2 onclick="toggleSection('technical')">
     Technical Details
   </h2>
 
-
   <div class="section-body">
-
     <p class="section-text">
       Two classification methods were tested to demonstrate how different
       prediction approaches could support the same operational workflow.
       Technical results are secondary to the business use case.
     </p>
 
-
     <div class="card">
-
       <div class="card-title">
         <span>Prediction Method Review</span>
         <small>Synthetic demonstration data</small>
       </div>
 
-
       <div>
-        <span class="model-badge">
-          Random Forest
-        </span>
-
-        <span class="model-badge">
-          XGBoost
-        </span>
+        <span class="model-badge">Random Forest</span>
+        <span class="model-badge">XGBoost</span>
       </div>
 
-
       <table class="clean-table">
-
         <thead>
           <tr>
             <th>Method</th>
@@ -1527,27 +1313,20 @@ body {
         </thead>
 
         <tbody>
-
           <tr>
             <td>Random Forest</td>
             <td>69.8%</td>
             <td>56.3%</td>
-            <td>
-              Selected for balanced support identification
-            </td>
+            <td>Selected for balanced support identification</td>
           </tr>
 
           <tr>
             <td>XGBoost</td>
             <td>71.0%</td>
             <td>44.3%</td>
-            <td>
-              Used as a comparison method
-            </td>
+            <td>Used as a comparison method</td>
           </tr>
-
         </tbody>
-
       </table>
 
       <div class="technical-note">
@@ -1556,39 +1335,29 @@ body {
         Any workplace implementation would require approved data, expert
         review, bias assessment, and pilot testing.
       </div>
-
     </div>
   </div>
-
 </article>
 
-</section>
-
 <section class="project-credit">
+  <p>Manufacturing Training and Rework Support Concept</p>
 
-  <p>
-    Manufacturing Training and Rework Support Concept
-  </p>
-
-  <h2>
-    DTMLAK Support Dashboard
-  </h2>
+  <h2>DTMLAK Support Dashboard</h2>
 
   <span>
-    Summer Project · Created by AHyeong Kim ·
+    Summer Internship Project · Created by AHyeong Kim ·
     Synthetic Demonstration Data
   </span>
 </section>
+
+
 </main>
 
 <script>
-
 function showSection(id) {
-  document
-    .querySelectorAll(".click-section")
-    .forEach((section) => {
-      section.classList.remove("active");
-    });
+  document.querySelectorAll(".click-section").forEach((section) => {
+    section.classList.remove("active");
+  });
 
   const target = document.getElementById(id);
 
@@ -1603,7 +1372,6 @@ function showSection(id) {
   });
 }
 
-
 function toggleSection(id) {
   const target = document.getElementById(id);
 
@@ -1611,34 +1379,22 @@ function toggleSection(id) {
     return;
   }
 
-
   const isActive = target.classList.contains("active");
 
-
-  document
-    .querySelectorAll(".click-section")
-    .forEach((section) => {
-      section.classList.remove("active");
-    });
-
+  document.querySelectorAll(".click-section").forEach((section) => {
+    section.classList.remove("active");
+  });
 
   if (!isActive) {
     target.classList.add("active");
   }
 }
 
-
 function clamp(value, minimum, maximum) {
-
-  return Math.min(
-    Math.max(value, minimum),
-    maximum
-  );
+  return Math.min(Math.max(value, minimum), maximum);
 }
 
-
 function getRiskLevel(probabilityPercent) {
-
   if (probabilityPercent >= 70) {
     return "High Support Priority";
   }
@@ -1646,9 +1402,9 @@ function getRiskLevel(probabilityPercent) {
   if (probabilityPercent >= 40) {
     return "Moderate Support Priority";
   }
+
   return "Low Support Priority";
 }
-
 
 function getPrimaryDriver({
   defectRate,
@@ -1659,48 +1415,30 @@ function getPrimaryDriver({
   shift,
   process
 }) {
-
   const drivers = [
     {
       name: "Rework Rate",
       score: reworkRate * 180
     },
-
     {
       name: "Defect Rate",
       score: defectRate * 150
     },
-
     {
       name: "Training Score",
-      score:
-        Math.max(0, 75 - trainingScore) * 0.08
+      score: Math.max(0, 75 - trainingScore) * 0.08
     },
-
-    {
-      name: "Experience",
-      score:
-        Math.max(0, 12 - experienceMonths) * 0.08
-    },
-
-    {
-      name: "Operator Level",
-      score:
-        operatorLevel === "New"
-          ? 0.75
-          : 0
-    },
-
+    {name: "Experience", score: Math.max(0, 12 - experienceMonths) * 0.08},
+    {name: "Operator Level",score: operatorLevel === "New" ? 0.75 : 0},
     {
       name: "Shift Pattern",
       score:
-        shift === "Red Night"
+        shift === "Gold Night"
           ? 0.65
-          : shift === "Purple Night"
+          : shift === "Blue Night"
           ? 0.4
           : 0
     },
-
     {
       name: "Process Pattern",
       score:
@@ -1712,15 +1450,10 @@ function getPrimaryDriver({
     }
   ];
 
-
-  drivers.sort(
-    (a, b) => b.score - a.score
-  );
-
+  drivers.sort((a, b) => b.score - a.score);
 
   return drivers[0].name;
 }
-
 
 function getRecommendation({
   riskLevel,
@@ -1730,345 +1463,215 @@ function getRecommendation({
   trainingScore,
   experienceMonths
 }) {
-
   if (riskLevel === "Low Support Priority") {
     return "Continue Standard Process Monitoring";
   }
-
 
   if (trainingScore < 65) {
     return "General Process Refresher";
   }
 
-
   if (experienceMonths < 4) {
     return "New Operator Coaching";
   }
 
-
-  if (
-    reworkRate >= 0.05 &&
-    process === "Equipment Setup"
-  ) {
+  if (reworkRate >= 0.05 && process === "Equipment Setup") {
     return "Equipment Setup Refresher";
   }
-
 
   if (reworkRate >= 0.05) {
     return `${process} Rework Reduction Training`;
   }
 
-
   if (defectRate >= 0.06) {
     return `${process} Quality Control Training`;
   }
 
-  if (
-    riskLevel === "Moderate Support Priority"
-  ) {
+  if (riskLevel === "Moderate Support Priority") {
     return "Supervisor Review Recommended";
   }
+
   return "Targeted Process Support";
 }
 
-function getLearningPackage(
-  process,
-  primaryDriver,
-  riskLevel
-) {
-
+function getLearningPackage(process, primaryDriver, riskLevel) {
   const packages = {
     "Equipment Setup": {
-      tis:
-        "Equipment Setup Standard Work Instruction",
-      opl:
-        "Critical Alignment Verification"
+      tis: "Equipment Setup Standard Work Instruction",
+      opl: "Critical Alignment Verification"
     },
 
     "Cell Loading": {
-      tis:
-        "Cell Loading Standard Work Instruction",
-      opl:
-        "Correct Cell Positioning"
+      tis: "Cell Loading Standard Work Instruction",
+      opl: "Correct Cell Positioning"
     },
 
     "Quality Inspection": {
-      tis:
-        "Quality Inspection Procedure",
-      opl:
-        "Common Visual Defect Identification"
+      tis: "Quality Inspection Procedure",
+      opl: "Common Visual Defect Identification"
     },
 
     "Formation": {
-      tis:
-        "Formation Process Work Instruction",
-      opl:
-        "Voltage Verification and Abnormal Result Review"
+      tis: "Formation Process Work Instruction",
+      opl: "Voltage Verification and Abnormal Result Review"
     },
 
     "Packaging": {
-      tis:
-        "Packaging Standard Work Instruction",
-      opl:
-        "Final Packaging Quality Check"
+      tis: "Packaging Standard Work Instruction",
+      opl: "Final Packaging Quality Check"
     }
   };
 
-  const selectedPackage =
-    packages[process] || {
-      tis:
-        "General Process Standard Work Instruction",
-      opl:
-        "Critical Process Verification"
-    };
-
+  const selectedPackage = packages[process] || {
+    tis: "General Process Standard Work Instruction",
+    opl: "Critical Process Verification"
+  };
 
   let reason;
-  if (
-    riskLevel === "Low Support Priority"
-  ) {
-    reason = "Current indicators do not show an immediate need for additional support. Continue standard monitoring.";
+
+  if (riskLevel === "Low Support Priority") {
+    reason =
+      "Current indicators do not show an immediate need for additional support. Continue standard monitoring.";
   } else {
-    reason = `${primaryDriver} was identified as the strongest current support indicator for the ${process} process.`;
+    reason =
+      `${primaryDriver} was identified as the strongest current support indicator for the ${process} process.`;
   }
 
-
   return {
-    tis:
-      selectedPackage.tis,
-    opl:
-      selectedPackage.opl,
-    reason:
-      reason
+    tis: selectedPackage.tis,
+    opl: selectedPackage.opl,
+    reason: reason
   };
 }
 
-function updateRiskStyle(
-  element,
-  riskLevel
-) {
-  element.classList.remove(
-    "low",
-    "moderate"
-  );
+function updateRiskStyle(element, riskLevel) {
+  element.classList.remove("low", "moderate");
 
-  if (
-    riskLevel === "Low Support Priority"
-  ) {
+  if (riskLevel === "Low Support Priority") {
     element.classList.add("low");
   }
 
-
-  if (
-    riskLevel === "Moderate Support Priority"
-  ) {
+  if (riskLevel === "Moderate Support Priority") {
     element.classList.add("moderate");
   }
 }
 
-
 const API_BASE_URL = "https://dtmlak.onrender.com";
 
 async function predictRisk() {
-  const predictButton =
-    document.getElementById(
-      "predict-button"
-    );
-
+  const predictButton = document.getElementById("predict-button");
 
   const operatorId =
-    document
-      .getElementById("operatorId")
-      .value
-      .trim() || "OP-000";
+    document.getElementById("operatorId").value.trim() || "OP-000";
 
+  const process = document.getElementById("process").value;
+  const operatorLevel = document.getElementById("level").value;
+  const shiftValue = document.getElementById("shift").value;
 
-  const process =
-    document
-      .getElementById("process")
-      .value;
+  const totalUnits = Math.max(
+    1,
+    Number(document.getElementById("units").value) || 1
+  );
 
+  const defectCount = Math.max(
+    0,
+    Number(document.getElementById("defects").value) || 0
+  );
 
-  const operatorLevel =
-    document
-      .getElementById("level")
-      .value;
+  const reworkCount = Math.max(
+    0,
+    Number(document.getElementById("rework").value) || 0
+  );
 
+  const trainingScore = clamp(
+    Number(document.getElementById("training").value) || 0,
+    0,
+    100
+  );
 
-  const shiftValue =
-    document
-      .getElementById("shift")
-      .value;
+  const experienceMonths = Math.max(
+    0,
+    Number(document.getElementById("experience").value) || 0
+  );
 
-
-  const totalUnits =
-    Math.max(
-      1,
-      Number(
-        document
-          .getElementById("units")
-          .value
-      ) || 1
-    );
-
-
-  const defectCount =
-    Math.max(
-      0,
-      Number(
-        document
-          .getElementById("defects")
-          .value
-      ) || 0
-    );
-
-
-  const reworkCount =
-    Math.max(
-      0,
-      Number(
-        document
-          .getElementById("rework")
-          .value
-      ) || 0
-    );
-
-
-  const trainingScore =
-    clamp(
-      Number(
-        document
-          .getElementById("training")
-          .value
-      ) || 0,
-      0,
-      100
-    );
-
-
-  const experienceMonths =
-    Math.max(
-      0,
-      Number(
-        document
-          .getElementById("experience")
-          .value
-      ) || 0
-    );
-
-
-  if (
-    defectCount > totalUnits
-  ) {
-
-    alert(
-      "Defect count cannot exceed total units."
-    );
-
+  if (defectCount > totalUnits) {
+    alert("Defect count cannot exceed total units.");
     return;
   }
 
-
-  if (
-    reworkCount > totalUnits
-  ) {
-
-    alert(
-      "Rework count cannot exceed total units."
-    );
-
+  if (reworkCount > totalUnits) {
+    alert("Rework count cannot exceed total units.");
     return;
   }
-
 
   const shiftMap = {
-
-    "Red Day":
-      "Day",
-
-    "Purple Day":
-      "Day",
-
-    "Red Night":
-      "Night",
-
-    "Purple Night":
-      "Night"
-
+    "Gold Day": "Day",
+    "Blue Day": "Day",
+    "Gold Night": "Night",
+    "Blue Night": "Night"
   };
 
-
-  const apiShift =
-    shiftMap[shiftValue] ||
-    shiftValue;
-
+  const apiShift = shiftMap[shiftValue] || shiftValue;
 
   if (predictButton) {
-
-    predictButton.disabled =
-      true;
-
-    predictButton.innerText =
-      "Generating Recommendation...";
-
+    predictButton.disabled = true;
+    predictButton.innerText = "Generating Recommendation...";
   }
 
-
   try {
-
-    const response =
-      await fetch(
-        `${API_BASE_URL}/predict`,
-        {
-
-          method:
-            "POST",
-
-          headers: {
-
-            "Content-Type":
-              "application/json"
-          },
-
-          body:
-            JSON.stringify({
-              process:
-                process,
-              shift:
-                apiShift,
-              operator_level:
-                operatorLevel,
-              training_score:
-                trainingScore,
-              experience_months:
-                experienceMonths,
-              total_units:
-                totalUnits,
-              defect_count:
-                defectCount,
-              rework_count:
-                reworkCount
-            })
-        }
-      );
-
+    const response = await fetch(`${API_BASE_URL}/predict`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        process: process,
+        shift: apiShift,
+        operator_level: operatorLevel,
+        training_score: trainingScore,
+        experience_months: experienceMonths,
+        total_units: totalUnits,
+        defect_count: defectCount,
+        rework_count: reworkCount
+      })
+    });
 
     const result = await response.json();
 
     if (!response.ok) {
-      throw new Error(
-        result.detail ||
-        "Prediction request failed."
-      );
+      throw new Error(result.detail || "Prediction request failed.");
     }
-    
+
     const defectRate = result.defect_rate;
     const reworkRate = result.rework_rate;
     const probabilityPercent = result.confidence_percent;
-    const riskLevel = `${result.support_priority} Support Priority`;
-    const primaryDriver = getPrimaryDriver({defectRate, reworkRate, trainingScore, experienceMonths, operatorLevel, shift: shiftValue, process});
-    const recommendation = getRecommendation({riskLevel, process, defectRate, reworkRate, trainingScore, experienceMonths});
-    const learningPackage = getLearningPackage(process, primaryDriver, riskLevel);
+    const riskLevel =
+      `${result.support_priority} Support Priority`;
+
+    const primaryDriver = getPrimaryDriver({
+      defectRate,
+      reworkRate,
+      trainingScore,
+      experienceMonths,
+      operatorLevel,
+      shift: shiftValue,
+      process
+    });
+
+    const recommendation = getRecommendation({
+      riskLevel,
+      process,
+      defectRate,
+      reworkRate,
+      trainingScore,
+      experienceMonths
+    });
+
+    const learningPackage = getLearningPackage(
+      process,
+      primaryDriver,
+      riskLevel
+    );
 
     updateDashboard({
       operatorId,
@@ -2080,16 +1683,18 @@ async function predictRisk() {
       recommendation,
       learningPackage
     });
-  } 
-  
-  catch (error) {
-    console.error(DTMLAK prediction error:", error);
-    alert("Prediction error:\n\n" + error.message);
-  } 
-  finally {
+  } catch (error) {
+  console.error("DTMLAK prediction error:", error);
+
+  alert(
+    "Prediction error:\n\n" +
+    error.message
+  );
+} finally {
     if (predictButton) {
       predictButton.disabled = false;
-      predictButton.innerText = "Generate Support Recommendation";
+      predictButton.innerText =
+        "Generate Support Recommendation";
     }
   }
 }
@@ -2104,87 +1709,59 @@ function updateDashboard({
   recommendation,
   learningPackage
 }) {
-
-  const riskLabelElement = document.getElementById("risk-label");
-
+  const riskLabelElement =
+    document.getElementById("risk-label");
 
   riskLabelElement.innerText = riskLevel;
-
-
   updateRiskStyle(riskLabelElement, riskLevel);
 
-  document
-    .getElementById("operator-output")
-    .innerText = operatorId;
+  document.getElementById("operator-output").innerText =
+    operatorId;
 
-  document
-    .getElementById("probability")
-    .innerText = `${probabilityPercent}%`;
+  document.getElementById("probability").innerText =
+    `${probabilityPercent}%`;
 
-  document
-    .getElementById("bar-fill")
-    .style
-    .width = `${probabilityPercent}%`;
+  document.getElementById("bar-fill").style.width =
+    `${probabilityPercent}%`;
 
+  document.getElementById("defect-rate").innerText =
+    `${(defectRate * 100).toFixed(1)}%`;
 
-  document
-    .getElementById("defect-rate")
-    .innerText = `${(defectRate * 100).toFixed(1)}%`;
+  document.getElementById("rework-rate").innerText =
+    `${(reworkRate * 100).toFixed(1)}%`;
 
-  document
-    .getElementById("rework-rate")
-    .innerText = `${(reworkRate * 100).toFixed(1)}%`;
+  document.getElementById("recommendation").innerText =
+    recommendation;
 
-  document
-    .getElementById("recommendation")
-    .innerText = recommendation;
-  
-  document
-    .getElementById("primary-driver")
-    .innerText = primaryDriver;
+  document.getElementById("primary-driver").innerText =
+    primaryDriver;
 
-  document
-    .getElementById("recommended-tis")
-    .innerText = learningPackage.tis;
+  document.getElementById("recommended-tis").innerText =
+    learningPackage.tis;
 
-  document
-    .getElementById("recommended-opl")
-    .innerText = learningPackage.opl;
+  document.getElementById("recommended-opl").innerText =
+    learningPackage.opl;
 
-
-  document
-    .getElementById("recommendation-reason")
-    .innerText = learningPackage.reason;
+  document.getElementById("recommendation-reason").innerText =
+    learningPackage.reason;
 
   const previewProbability =
-    document.getElementById(
-      "preview-probability"
-    );
+    document.getElementById("preview-probability");
 
   const previewLabel =
-    document.getElementById(
-      "preview-label"
-    );
+    document.getElementById("preview-label");
 
   const previewRecommendation =
-    document.getElementById(
-      "preview-recommendation"
-    );
+    document.getElementById("preview-recommendation");
 
   const previewTis =
-    document.getElementById(
-      "preview-tis"
-    );
+    document.getElementById("preview-tis");
 
   const previewOpl =
-    document.getElementById(
-      "preview-opl"
-    );
-  
+    document.getElementById("preview-opl");
+
   const previewBar =
-    document.querySelector(
-      ".preview-bar div"
-    );
+    document.querySelector(".preview-bar div");
 
   if (previewProbability) {
     previewProbability.innerText =
@@ -2192,12 +1769,8 @@ function updateDashboard({
   }
 
   if (previewLabel) {
-    previewLabel.innerText =
-      riskLevel;
-    updateRiskStyle(
-      previewLabel,
-      riskLevel
-    );
+    previewLabel.innerText = riskLevel;
+    updateRiskStyle(previewLabel, riskLevel);
   }
 
   if (previewRecommendation) {
