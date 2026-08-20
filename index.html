@@ -985,7 +985,7 @@ body {
                 <div class="row"><label>Operator ID</label><input id="operatorId" type="text" value="OP-103" /></div>
                 <div class="row"><label>Process</label><select id="process"><option>Equipment Setup</option><option>Cell Loading</option><option>Quality Inspection</option><option>Formation</option><option>Packaging</option></select></div>
                 <div class="row"><label>Operator Level</label><select id="level"><option>New</option><option>Intermediate</option><option>Experienced</option></select></div>
-                <div class="row"><label>Shift</label><select id="shift"><option>Gold Day</option><option>Gold Night</option><option>Blue Day</option><option>Blue Night</option></select></div>
+                <div class="row"><label>Shift</label><select id="shift"><option>Red Day</option><option>Red Night</option><option>Purple Day</option><option>Purple Night</option></select></div>
                 <div class="row"><label>Total Units</label><input id="units" type="number" value="120" min="1" /></div>
                 <div class="row"><label>Defect Count</label><input id="defects" type="number" value="6" min="0" /></div>
                 <div class="row"><label>Rework Count</label><input id="rework" type="number" value="5" min="0" /></div>
@@ -1605,10 +1605,10 @@ async function predictRisk() {
   }
 
   const shiftMap = {
-    "Gold Day": "Day",
-    "Blue Day": "Day",
-    "Gold Night": "Night",
-    "Blue Night": "Night"
+    "Red Day": "Day",
+    "Purple Day": "Day",
+    "Red Night": "Night",
+    "Purple Night": "Night"
   };
 
   const apiShift = shiftMap[shiftValue] || shiftValue;
