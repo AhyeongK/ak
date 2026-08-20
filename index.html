@@ -1530,8 +1530,7 @@ function getLearningPackage(process, primaryDriver, riskLevel) {
   let reason;
 
   if (riskLevel === "Low Support Priority") {
-    reason =
-      "Current indicators do not show an immediate need for additional support. Continue standard monitoring.";
+    reason = "Current indicators do not show an immediate need for additional support. Continue standard monitoring.";
   } else {
     reason =
       `${primaryDriver} was identified as the strongest current support indicator for the ${process} process.`;
@@ -1684,14 +1683,13 @@ async function predictRisk() {
       learningPackage
     });
   } catch (error) {
-    console.error("DTMLAK prediction error:", error);
+  console.error("DTMLAK prediction error:", error);
 
-    alert(
-      "The prediction service could not be reached.\n\n" +
-      "Make sure FastAPI is running at:\n" +
-      "http://127.0.0.1:8000"
-    );
-  } finally {
+  alert(
+    "Prediction error:\n\n" +
+    error.message
+  );
+} finally {
     if (predictButton) {
       predictButton.disabled = false;
       predictButton.innerText =
