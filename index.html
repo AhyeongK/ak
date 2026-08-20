@@ -845,7 +845,7 @@ body {
   <section class="hero">
   <div class="hero-copy">
     <p class="kicker">
-      LG Energy Solution Michigan · Summer Internship Project
+       Summer Project
     </p>
 
     <h1>
@@ -855,7 +855,7 @@ body {
     <p class="subtitle">
       DTMLAK is a manufacturing support dashboard that organizes quality,
       rework, training, and experience indicators and connects them with
-      targeted retraining, TIS, and OPL recommendations.
+      targeted retraining, Work Instruction, and Recommended Training Material.
     </p>
 
     <div class="hero-actions">
@@ -939,7 +939,7 @@ body {
 
   <div>
     <span>Document Connection</span>
-    <strong>TIS + OPL</strong>
+    <strong>Work Instruction + Recommended Training Material</strong>
   </div>
 </section>
 
@@ -972,7 +972,7 @@ body {
     <p class="section-text">
       Enter demonstration process and quality information. The dashboard
       identifies support priority and connects the result with a recommended
-      action, TIS, and OPL.
+      action, Work Instruction, and Recommended Training Material.
     </p>
           <div class="app-grid">
             <div class="card">
@@ -985,7 +985,7 @@ body {
                 <div class="row"><label>Operator ID</label><input id="operatorId" type="text" value="OP-103" /></div>
                 <div class="row"><label>Process</label><select id="process"><option>Equipment Setup</option><option>Cell Loading</option><option>Quality Inspection</option><option>Formation</option><option>Packaging</option></select></div>
                 <div class="row"><label>Operator Level</label><select id="level"><option>New</option><option>Intermediate</option><option>Experienced</option></select></div>
-                <div class="row"><label>Shift</label><select id="shift"><option>Gold Day</option><option>Gold Night</option><option>Blue Day</option><option>Blue Night</option></select></div>
+                <div class="row"><label>Shift</label><select id="shift"><option>Red Day</option><option>Red Night</option><option>Purple Day</option><option>Purple Night</option></select></div>
                 <div class="row"><label>Total Units</label><input id="units" type="number" value="120" min="1" /></div>
                 <div class="row"><label>Defect Count</label><input id="defects" type="number" value="6" min="0" /></div>
                 <div class="row"><label>Rework Count</label><input id="rework" type="number" value="5" min="0" /></div>
@@ -1044,14 +1044,14 @@ body {
 
   <div class="support-package">
     <div class="support-item">
-      <span>Recommended TIS</span>
+      <span>Recommended Work Instruction</span>
       <strong id="recommended-tis">
         Equipment Setup Standard Work Instruction
       </strong>
     </div>
 
     <div class="support-item">
-      <span>Recommended OPL</span>
+      <span>Recommended Training Material</span>
       <strong id="recommended-opl">
         Critical Alignment Verification
       </strong>
@@ -1135,7 +1135,7 @@ body {
 
             <tr>
               <td>Elevated rework trend</td>
-              <td>Review the relevant process TIS and critical OPL.</td>
+              <td>Review the relevant process Work Instruction and critical Recommended Training Material.</td>
             </tr>
 
             <tr>
@@ -1189,8 +1189,8 @@ body {
         <span>03</span>
         <strong>Faster Document Access</strong>
         <p>
-          Connect an identified process need directly with the relevant TIS
-          and OPL.
+          Connect an identified process need directly with the relevant Work Instruction
+          and Recommended Training Material.
         </p>
       </div>
 
@@ -1262,7 +1262,7 @@ body {
 
       <div>
         <span>04</span>
-        <strong>Connect TIS / OPL</strong>
+        <strong>Connect Work Instruction / Recommended Training Material</strong>
         <p>
           Link the recommendation with approved work instructions.
         </p>
@@ -1345,7 +1345,7 @@ body {
   <h2>DTMLAK Support Dashboard</h2>
 
   <span>
-    Summer Internship Project · Created by AHyeong Kim ·
+    Summer Project · Created by AHyeong Kim ·
     Synthetic Demonstration Data
   </span>
 </section>
@@ -1433,9 +1433,9 @@ function getPrimaryDriver({
     {
       name: "Shift Pattern",
       score:
-        shift === "Gold Night"
+        shift === "Red Night"
           ? 0.65
-          : shift === "Blue Night"
+          : shift === "Purple Night"
           ? 0.4
           : 0
     },
@@ -1497,34 +1497,34 @@ function getRecommendation({
 function getLearningPackage(process, primaryDriver, riskLevel) {
   const packages = {
     "Equipment Setup": {
-      tis: "Equipment Setup Standard Work Instruction",
-      opl: "Critical Alignment Verification"
+      work_instruction: "Equipment Setup Standard Work Instruction",
+      recommended_training_material: "Critical Alignment Verification"
     },
 
     "Cell Loading": {
-      tis: "Cell Loading Standard Work Instruction",
-      opl: "Correct Cell Positioning"
+      work_instruction: "Cell Loading Standard Work Instruction",
+      recommended_training_material: "Correct Cell Positioning"
     },
 
     "Quality Inspection": {
-      tis: "Quality Inspection Procedure",
-      opl: "Common Visual Defect Identification"
+      work_instruction: "Quality Inspection Procedure",
+      recommended_training_material: "Common Visual Defect Identification"
     },
 
     "Formation": {
-      tis: "Formation Process Work Instruction",
-      opl: "Voltage Verification and Abnormal Result Review"
+      work_instruction: "Formation Process Work Instruction",
+      recommended_training_material: "Voltage Verification and Abnormal Result Review"
     },
 
     "Packaging": {
-      tis: "Packaging Standard Work Instruction",
-      opl: "Final Packaging Quality Check"
+      work_instruction: "Packaging Standard Work Instruction",
+      recommended_training_material: "Final Packaging Quality Check"
     }
   };
 
   const selectedPackage = packages[process] || {
-    tis: "General Process Standard Work Instruction",
-    opl: "Critical Process Verification"
+    work_instruction: "General Process Standard Work Instruction",
+    recommended_training_material: "Critical Process Verification"
   };
 
   let reason;
@@ -1537,8 +1537,8 @@ function getLearningPackage(process, primaryDriver, riskLevel) {
   }
 
   return {
-    tis: selectedPackage.tis,
-    opl: selectedPackage.opl,
+    work_instruction: selectedPackage.tis,
+    recommended_training_material: selectedPackage.opl,
     reason: reason
   };
 }
@@ -1604,10 +1604,10 @@ async function predictRisk() {
   }
 
   const shiftMap = {
-    "Gold Day": "Day",
-    "Blue Day": "Day",
-    "Gold Night": "Night",
-    "Blue Night": "Night"
+    "Red Day": "Day",
+    "Purple Day": "Day",
+    "Red Night": "Night",
+    "Purple Night": "Night"
   };
 
   const apiShift = shiftMap[shiftValue] || shiftValue;
